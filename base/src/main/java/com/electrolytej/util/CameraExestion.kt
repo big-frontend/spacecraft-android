@@ -1,18 +1,9 @@
-package com.electrolytej.av.recorder
+package com.electrolytej.util
 
 import android.graphics.SurfaceTexture
 import android.hardware.Camera
 import android.util.Log
 import android.view.SurfaceHolder
-
-/**
- * Copyright ® $ 2020
- * All right reserved.
- *
- * @author: hawksjamesf
- * @email: hawksjamesf@gmail.com
- * @since: Aug/19/2020  Wed
- */
 fun Camera?.restartPreview(surfaceTexture: SurfaceTexture) {
     if (this == null) return
     try {

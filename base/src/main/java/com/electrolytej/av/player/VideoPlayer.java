@@ -315,7 +315,7 @@ public class VideoPlayer implements MediaPlayer.OnVideoSizeChangedListener,
 
     @Override
     public void onPrepared(final MediaPlayer mp) {
-        Log.d(TAG, "onPrepared:"+position);
+        Log.d(TAG, "onPrepared:" + position);
         mUIHandler.post(new Runnable() {
             @Override
             public void run() {
@@ -352,7 +352,7 @@ public class VideoPlayer implements MediaPlayer.OnVideoSizeChangedListener,
     @Override
     public void onCompletion(final MediaPlayer mp) {
         mCurState = State.PLAYBACK_COMPLETED;
-        Log.d(TAG, "onCompletion:position/mCurState:"+position+"/"+mCurState);
+        Log.d(TAG, "onCompletion:position/mCurState:" + position + "/" + mCurState);
         mUIHandler.post(new Runnable() {
             @Override
             public void run() {
@@ -556,7 +556,7 @@ public class VideoPlayer implements MediaPlayer.OnVideoSizeChangedListener,
     @AnyThread
     public void start(int endPoint) {
         mEndPoint = endPoint;
-        Log.d(TAG, "start:position/mCurState:" +position+ "/"+mCurState+
+        Log.d(TAG, "start:position/mCurState:" + position + "/" + mCurState +
                 "--->isInPlaybackState:" + isInPlaybackState() +
                 "--->duration:" + getDuration()
         );

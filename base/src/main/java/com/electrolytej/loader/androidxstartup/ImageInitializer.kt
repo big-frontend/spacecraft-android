@@ -1,7 +1,6 @@
 package com.electrolytej.loader.androidxstartup
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.util.Log
 import androidx.startup.Initializer
 import com.blankj.utilcode.util.ThreadUtils
@@ -9,9 +8,7 @@ import com.facebook.cache.disk.DiskCacheConfig
 import com.facebook.common.memory.MemoryTrimType
 import com.facebook.common.memory.NoOpMemoryTrimmableRegistry
 import com.facebook.drawee.backends.pipeline.Fresco
-import com.facebook.imagepipeline.backends.okhttp3.OkHttpNetworkFetcher
 import com.facebook.imagepipeline.cache.MemoryCacheParams
-import com.facebook.imagepipeline.core.ImagePipelineConfig
 import com.google.firebase.perf.metrics.AddTrace
 import com.electrolytej.SApp
 import okhttp3.ConnectionPool

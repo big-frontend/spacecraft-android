@@ -19,63 +19,77 @@ import android.view.WindowManager
 import androidx.annotation.AnyThread
 import androidx.annotation.RequiresApi
 import com.electrolytej.av.player.VideoPlayer
+import com.electrolytej.util.restartPreview
 import java.io.File
 import java.io.FileDescriptor
 import kotlin.math.abs
 
-/**
- * Copyright ® $ 2017
- * All right reserved.
- *
- * @author: hawks.jamesf
- * @since: Aug/18/2020  Tue
- */
-class VideoRecorder constructor(val context: Context)
-    : SurfaceHolder.Callback, MediaRecorder.OnErrorListener, MediaRecorder.OnInfoListener,
-        TextureView.SurfaceTextureListener {
+class VideoRecorder(
+    val context: Context
+) : SurfaceHolder.Callback, MediaRecorder.OnErrorListener,
+    MediaRecorder.OnInfoListener, TextureView.SurfaceTextureListener {
     companion object {
         private const val TAG = "Chaplin/VideoRecorder"
-        fun createAndBindScreen(context: Context, mediaProjection: MediaProjection, outputFile: File): VideoRecorder {
+        fun createAndBindScreen(
+            context: Context, mediaProjection: MediaProjection, outputFile: File
+        ): VideoRecorder {
             val screenRecorder = VideoRecorder(context)
             screenRecorder.setOutput(outputFile)
             screenRecorder.bindScreen(mediaProjection)
             return screenRecorder
         }
 
-        fun createAndBindScreen(context: Context, mediaProjection: MediaProjection, outputfd: FileDescriptor): VideoRecorder {
+        fun createAndBindScreen(
+            context: Context, mediaProjection: MediaProjection, outputfd: FileDescriptor
+        ): VideoRecorder {
             val screenRecorder = VideoRecorder(context)
             screenRecorder.setOutput(outputfd)
             screenRecorder.bindScreen(mediaProjection)
             return screenRecorder
         }
 
-        fun createAndBindCameraFacingBack(context: Context, outputFile: File,
-                                          surfaceView: SurfaceView) =
-                createAndBind(context, outputFile,
-                        surfaceView = surfaceView,
-                        cameraId = Camera.CameraInfo.CAMERA_FACING_BACK)
+        fun createAndBindCameraFacingBack(
+            context: Context, outputFile: File, surfaceView: SurfaceView
+        ) = createAndBind(
+            context,
+            outputFile,
+            surfaceView = surfaceView,
+            cameraId = Camera.CameraInfo.CAMERA_FACING_BACK
+        )
 
-        fun createAndBindCameraFacingBack(context: Context, outputFile: File,
-                                          textureView: TextureView) =
-                createAndBind(context, outputFile,
-                        textureView = textureView,
-                        cameraId = Camera.CameraInfo.CAMERA_FACING_BACK)
+        fun createAndBindCameraFacingBack(
+            context: Context, outputFile: File, textureView: TextureView
+        ) = createAndBind(
+            context,
+            outputFile,
+            textureView = textureView,
+            cameraId = Camera.CameraInfo.CAMERA_FACING_BACK
+        )
 
-        fun createAndBindCameraFacingFront(context: Context, outputFile: File,
-                                           surfaceView: SurfaceView) =
-                createAndBind(context, outputFile,
-                        surfaceView = surfaceView,
-                        cameraId = Camera.CameraInfo.CAMERA_FACING_FRONT)
+        fun createAndBindCameraFacingFront(
+            context: Context, outputFile: File, surfaceView: SurfaceView
+        ) = createAndBind(
+            context,
+            outputFile,
+            surfaceView = surfaceView,
+            cameraId = Camera.CameraInfo.CAMERA_FACING_FRONT
+        )
 
-        fun createAndBindCameraFacingFront(context: Context, outputFile: File,
-                                           textureView: TextureView) =
-                createAndBind(context, outputFile,
-                        textureView = textureView,
-                        cameraId = Camera.CameraInfo.CAMERA_FACING_FRONT)
+        fun createAndBindCameraFacingFront(
+            context: Context, outputFile: File, textureView: TextureView
+        ) = createAndBind(
+            context,
+            outputFile,
+            textureView = textureView,
+            cameraId = Camera.CameraInfo.CAMERA_FACING_FRONT
+        )
 
-        private fun createAndBind(context: Context, outputFile: File,
-                                  surfaceView: SurfaceView? = null, textureView: TextureView? = null,
-                                  cameraId: Int
+        private fun createAndBind(
+            context: Context,
+            outputFile: File,
+            surfaceView: SurfaceView? = null,
+            textureView: TextureView? = null,
+            cameraId: Int
         ) = VideoRecorder(context).apply {
             setOutput(outputFile)
             if (textureView != null) {
@@ -129,30 +143,46 @@ class VideoRecorder constructor(val context: Context)
             mMediaRecorder.setOutputFile(mOutputFile!!.absolutePath)
             mMediaRecorder.prepare()
             val virtualDisplay = mMediaProjection.createVirtualDisplay(
-                    "MainScreen", width, height, dpi,
-                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mMediaRecorder.surface,
-                    object : VirtualDisplay.Callback() {
-                        override fun onResumed() {
-                            super.onResumed()
-                        }
+                "MainScreen",
+                width,
+                height,
+                dpi,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                mMediaRecorder.surface,
+                object : VirtualDisplay.Callback() {
+                    override fun onResumed() {
+                        super.onResumed()
+                    }
 
-                        override fun onStopped() {
-                            super.onStopped()
-                        }
+                    override fun onStopped() {
+                        super.onStopped()
+                    }
 
-                        override fun onPaused() {
-                            super.onPaused()
-                        }
-                    }, null)
+                    override fun onPaused() {
+                        super.onPaused()
+                    }
+                },
+                null
+            )
         } else if (mOutputfd != null) {
-            mStreamRecoder = StreamRecorder(resolution = VIDEO_ENCODING_FULL_SCREEN,quality = Custom)
+            mStreamRecoder =
+                StreamRecorder(resolution = VIDEO_ENCODING_FULL_SCREEN, quality = Custom)
             mStreamRecoder.setOutput(mOutputfd!!)
-            val display = mMediaProjection.createVirtualDisplay("MainScreen", width, height, dpi,
-                    DisplayManager.VIRTUAL_DISPLAY_FLAG_PUBLIC, mStreamRecoder.surface, null, null)
+            val display = mMediaProjection.createVirtualDisplay(
+                "MainScreen",
+                width,
+                height,
+                dpi,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_PUBLIC,
+                mStreamRecoder.surface,
+                null,
+                null
+            )
         }
 
 
     }
+
     object Custom : QUALITY {
         //当bit rate为1_800_000时，app为后台时，i p帧出率低
         override val bitRate: Int
@@ -203,7 +233,8 @@ class VideoRecorder constructor(val context: Context)
         Log.d(TAG, "surfaceChanged format:$format--->surface size:$width/$height")
         mSurfaceHolder = holder
         mCamera?.restartPreview(holder)
-        val optimalVideoSize = getOptimalVideoSize(mSupportedVideoSizes, mSupportedPreviewSizes, width, height)
+        val optimalVideoSize =
+            getOptimalVideoSize(mSupportedVideoSizes, mSupportedPreviewSizes, width, height)
         val profile = CamcorderProfile.get(CamcorderProfile.QUALITY_HIGH)
         mMediaRecorder.initial2prepare(profile, mOutputFile, mOutputfd)
     }
@@ -225,7 +256,8 @@ class VideoRecorder constructor(val context: Context)
         Log.d(TAG, "onSurfaceTextureAvailable");
         mSurfaceTexture = surface
         mCamera?.restartPreview(surface)
-        val optimalVideoSize = getOptimalVideoSize(mSupportedVideoSizes, mSupportedPreviewSizes, width, height)
+        val optimalVideoSize =
+            getOptimalVideoSize(mSupportedVideoSizes, mSupportedPreviewSizes, width, height)
         //        profile.videoFrameWidth = optimalVideoSize?.width ?: 0
 //        profile.videoFrameHeight = optimalVideoSize?.height ?: 0
 //        parameters.setPreviewSize(profile.videoFrameWidth, profile.videoFrameHeight);
@@ -235,8 +267,9 @@ class VideoRecorder constructor(val context: Context)
 
     }
 
-    private fun MediaRecorder?.initial2prepare(profile: CamcorderProfile,
-                                               outputFile: File?, outputfd: FileDescriptor?) {
+    private fun MediaRecorder?.initial2prepare(
+        profile: CamcorderProfile, outputFile: File?, outputfd: FileDescriptor?
+    ) {
         if (this == null) return
         reset()
         setAudioSource(MediaRecorder.AudioSource.CAMCORDER)
@@ -317,8 +350,9 @@ class VideoRecorder constructor(val context: Context)
     }
 
 
-    fun getOptimalVideoSize(supportedVideoSizes: List<Camera.Size>?,
-                            previewSizes: List<Camera.Size>, w: Int, h: Int): Camera.Size? {
+    fun getOptimalVideoSize(
+        supportedVideoSizes: List<Camera.Size>?, previewSizes: List<Camera.Size>, w: Int, h: Int
+    ): Camera.Size? {
         // Use a very small tolerance because we want an exact match.
         val ASPECT_TOLERANCE = 0.1
         val targetRatio = w.toDouble() / h

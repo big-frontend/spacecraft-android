@@ -47,7 +47,9 @@ class Okhttper(vararg interceptors: Interceptor) {
         val (sslSocketFactory, trustManager) = createMetadata()
 
         val builder = OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(10, TimeUnit.SECONDS).writeTimeout(10, TimeUnit.SECONDS)
+            .readTimeout(10, TimeUnit.SECONDS)
+            .writeTimeout(10, TimeUnit.SECONDS)
+            .callTimeout(10, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
 //            .pingInterval(1, TimeUnit.SECONDS)
 //            .protocols(listOf(Protocol.HTTP_2))

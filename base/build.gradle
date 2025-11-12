@@ -49,7 +49,7 @@ android {
             path "CMakeLists.txt"
         }
     }
-    def srcDirs = ["async",]
+    def srcDirs = ["async","vlayout","virtualview","tangram3"]
     sourceSets {
         main {
             java.excludes = [
@@ -58,7 +58,6 @@ android {
             srcDirs.forEach {
                 assets.srcDirs += "$projectDir/$it/main/assets"
                 aidl.srcDirs += "$projectDir/$it/main/aidl"
-                res.srcDirs += "$projectDir/$it/main/res-frame-animation"
                 res.srcDirs += "$projectDir/$it/main/res"
                 java.srcDirs += "$projectDir/$it/main/java"
             }

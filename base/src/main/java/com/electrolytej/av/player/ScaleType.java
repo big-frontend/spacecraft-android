@@ -1,16 +1,6 @@
 package com.electrolytej.av.player;
 
 /**
- * Copyright ® 2019
- * All right reserved.
- * Code Link : https://github.com/HawksJamesf/Spacecraft
- *
- * @author: hawksjamesf
- * @email: hawksjamesf@gmail.com
- * @since: Mar/02/2019  Sat
- */
-
-/**
  * Options for scaling the bounds of an image to the bounds of this view.
  */
 public enum ScaleType {

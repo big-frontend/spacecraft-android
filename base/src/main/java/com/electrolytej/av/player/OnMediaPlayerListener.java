@@ -5,14 +5,6 @@ import android.media.MediaPlayer;
 import androidx.annotation.MainThread;
 import androidx.annotation.WorkerThread;
 
-/**
- * Copyright ® 2019
- * All right reserved.
- *
- * @author: hawksjamesf
- * @email: hawksjamesf@gmail.com
- * @since: Mar/03/2019  Sun
- */
 public abstract class OnMediaPlayerListener {
     @MainThread
     public void onVideoSizeChanged(MediaPlayer mp, int width, int height) {

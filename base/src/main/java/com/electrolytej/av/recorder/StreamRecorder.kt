@@ -13,16 +13,9 @@ import java.nio.ByteOrder
 import java.nio.ShortBuffer
 
 
-/**
- * Copyright ® $ 2017
- * All right reserved.
- *
- * @author: hawks.jamesf
- * @since: Aug/15/2020  Sat
- */
 class StreamRecorder(
-        val resolution: Resolution,
-        val quality: QUALITY
+    val resolution: Resolution,
+    val quality: QUALITY
 ) : Recorder {
     companion object {
         private const val DEFAULT_I_FRAME_INTERVAL = 1 // seconds
@@ -54,10 +47,16 @@ class StreamRecorder(
             setInteger(MediaFormat.KEY_BIT_RATE, quality.bitRate)
             // must be present to configure the encoder, but does not impact the actual frame rate, which is variable
             setInteger(MediaFormat.KEY_FRAME_RATE, quality.frameRate)
-            setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
+            setInteger(
+                MediaFormat.KEY_COLOR_FORMAT,
+                MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface
+            )
             setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, DEFAULT_I_FRAME_INTERVAL)
             // display the very first frame, and recover from bad quality when no new frames
-            setLong(MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER, REPEAT_FRAME_DELAY_US.toLong()) // µs
+            setLong(
+                MediaFormat.KEY_REPEAT_PREVIOUS_FRAME_AFTER,
+                REPEAT_FRAME_DELAY_US.toLong()
+            ) // µs
 //            if (maxFps > 0) {
 //                // The key existed privately before Android 10:
 //                // <https://android.googlesource.com/platform/frameworks/base/+/625f0aad9f7a259b6881006ad8710adce57d1384%5E%21/>
@@ -84,7 +83,11 @@ class StreamRecorder(
     //Asynchronous Processing using Buffers
     private fun asyncProcess(codec: MediaCodec) {
         codec.setCallback(object : MediaCodec.Callback() {
-            override fun onOutputBufferAvailable(codec: MediaCodec, index: Int, info: MediaCodec.BufferInfo) {
+            override fun onOutputBufferAvailable(
+                codec: MediaCodec,
+                index: Int,
+                info: MediaCodec.BufferInfo
+            ) {
                 Log.d("cjf", "onOutputBufferAvailable index:$index")
 //                write(codec,fd,index)
             }
@@ -110,7 +113,11 @@ class StreamRecorder(
         })
     }
 
-    private fun getSamplesForChannel(codec: MediaCodec, bufferId: Int, channelIx: Int): ShortArray? {
+    private fun getSamplesForChannel(
+        codec: MediaCodec,
+        bufferId: Int,
+        channelIx: Int
+    ): ShortArray? {
         val outputBuffer: ByteBuffer? = codec.getOutputBuffer(bufferId)
         val format: MediaFormat = codec.getOutputFormat(bufferId)
         val samples: ShortBuffer = outputBuffer?.order(ByteOrder.nativeOrder())?.asShortBuffer()!!
@@ -140,11 +147,13 @@ class StreamRecorder(
                     writeFully(fd, outputBuffer)
                     codec.releaseOutputBuffer(outputBufferId, false)
                 }
+
                 outputBufferId == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
                     // Subsequent data will conform to new format.
                     // Can ignore if using getOutputFormat(outputBufferId)
                     mOutputFormat = codec.outputFormat // option B
                 }
+
                 outputBufferId == MediaCodec.INFO_TRY_AGAIN_LATER -> {
                 }
             }
@@ -165,7 +174,11 @@ class StreamRecorder(
     private var ptsOrigin: Long = 0
 
     @Throws(IOException::class)
-    private fun writeFrameMeta(fd: FileDescriptor, bufferInfo: MediaCodec.BufferInfo, outputBuffer: ByteBuffer?) {
+    private fun writeFrameMeta(
+        fd: FileDescriptor,
+        bufferInfo: MediaCodec.BufferInfo,
+        outputBuffer: ByteBuffer?
+    ) {
         val packetSize = outputBuffer?.remaining() ?: -1
         headerBuffer.clear()
         val pts: Long

@@ -8,14 +8,6 @@ import androidx.annotation.RawRes
 import java.io.FileDescriptor
 import java.io.IOException
 
-/**
- * Copyright ® $ 2020
- * All right reserved.
- *
- * @author: hawksjamesf
- * @email: hawksjamesf@gmail.com
- * @since: Aug/19/2020  Wed
- */
 class AudioPlayer(val context: Context) {
     companion object {
         /**
@@ -43,6 +35,7 @@ class AudioPlayer(val context: Context) {
         val afd: AssetFileDescriptor = context.resources.openRawResourceFd(resid) ?: return
         setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
     }
+
     //For files, it is OK to call prepare(), which blocks until MediaPlayer is ready for playback
     fun setDataSource(fd: FileDescriptor?, offset: Long, length: Long) {
         try {

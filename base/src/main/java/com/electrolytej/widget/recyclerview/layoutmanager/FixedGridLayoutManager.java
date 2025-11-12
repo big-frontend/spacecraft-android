@@ -16,7 +16,7 @@ import java.util.HashSet;
 import java.util.List;
 
 /**
- * A {@link android.support.v7.widget.RecyclerView.LayoutManager} implementation
+ * A {@link androidx.recyclerview.widget.RecyclerView.LayoutManager} implementation
  * that places children in a two-dimensional grid, sized to a fixed column count
  * value. User scrolling is possible in both horizontal and vertical directions
  * to view the data set.

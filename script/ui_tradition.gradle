@@ -72,5 +72,11 @@ dependencies{
     implementation(libs.androidx.navigation.ui.ktx)
     tvImplementation(libs.androidx.leanback)
 
-
+    implementation 'com.alibaba.android:ultraviewpager:1.0.7.7'
+    implementation('com.alibaba.android:virtual-common:1.0.11') {
+        changing = true
+    }
+    implementation 'jp.wasabeef:glide-transformations:4.3.0'
+    // If you want to use the GPU Filters
+    implementation 'jp.co.cyberagent.android:gpuimage:2.1.0'
 }

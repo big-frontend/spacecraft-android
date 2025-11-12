@@ -45,7 +45,7 @@ class AdFragment : Fragment() {
 //            ActivityUtils.startActivity(requireActivity(), RotationVectorActivity::class.java)
 //            ActivityUtils.startActivity(requireActivity(), Shake3Activity::class.java)
         }
-        getAllPackage()
+//        getAllPackage()
         getMyPackage()
         Log.d(TAG, "onViewCreated ${ScreenUtils.getScreenWidth()}   ${ScreenUtils.getScreenWidth1()} ")
         Log.d(TAG, "user-agent ${UserAgentUtil.getWebUserAgent()}   ${UserAgentUtil.getAndroidUserAgent()} ")
